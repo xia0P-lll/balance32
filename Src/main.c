@@ -74,10 +74,10 @@ int fputc(int ch,FILE *fp)
     return ch;
 }
 /**
-  * º¯Êý¹¦ÄÜ: ÖØ¶¨Ïòc¿âº¯Êýgetchar,scanfµ½DEBUG_USARTx
-  * ÊäÈë²ÎÊý: ÎÞ
-  * ·µ »Ø Öµ: ÎÞ
-  * Ëµ    Ã÷£ºÎÞ
+  * ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½: ï¿½Ø¶ï¿½ï¿½ï¿½cï¿½âº¯ï¿½ï¿½getchar,scanfï¿½ï¿½DEBUG_USARTx
+  * ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½: ï¿½ï¿½
+  * ï¿½ï¿½ ï¿½ï¿½ Öµ: ï¿½ï¿½
+  * Ëµ    ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
   */
 int fgetc(FILE *f)
 {
@@ -103,6 +103,10 @@ int main(void)
   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
   HAL_Init();
 
+
+
+
+  
   /* USER CODE BEGIN Init */
 
   /* USER CODE END Init */
@@ -122,20 +126,20 @@ int main(void)
   MX_USART3_UART_Init();
   MX_TIM4_Init();
   /* USER CODE BEGIN 2 */
-    //	HAL_TIM_IC_Start_IT(&htim1, TIM_CHANNEL_4);//³¬Éù²¨ÖÐ¶Ï
+    //	HAL_TIM_IC_Start_IT(&htim1, TIM_CHANNEL_4);//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½
     printf("Hello,this is zbz's banlance car.\n");
 		User_USART_Init(&BT_Data);
-		// ¼ÓÈëDMA¿ÕÏÐÖÐ¶Ï
+		// ï¿½ï¿½ï¿½ï¿½DMAï¿½ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½
     HAL_UART_Receive_DMA(&huart3,BT_Data.RxBuffer,RXBUFFER_LEN);
-		__HAL_UART_ENABLE_IT(&huart3,UART_IT_IDLE);//¿ªÆô´®¿Ú¿ÕÏÐÖÐ¶Ï
+		__HAL_UART_ENABLE_IT(&huart3,UART_IT_IDLE);//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ú¿ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½
 		
     __HAL_TIM_ENABLE_IT(&htim3, TIM_IT_UPDATE);
     HAL_TIM_PWM_Start (&htim3,TIM_CHANNEL_1);
     HAL_TIM_PWM_Start (&htim3,TIM_CHANNEL_2);
     HAL_TIM_PWM_Start_IT(&htim3,TIM_CHANNEL_3 );
     HAL_TIM_PWM_Start_IT (&htim3,TIM_CHANNEL_4 );
-    HAL_TIM_Encoder_Start(&htim2, TIM_CHANNEL_ALL);//Æô¶¯×ó±àÂëÆ÷
-    HAL_TIM_Encoder_Start(&htim4, TIM_CHANNEL_ALL);//Æô¶¯ÓÒ±àÂëÆ÷
+    HAL_TIM_Encoder_Start(&htim2, TIM_CHANNEL_ALL);//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    HAL_TIM_Encoder_Start(&htim4, TIM_CHANNEL_ALL);//ï¿½ï¿½ï¿½ï¿½ï¿½Ò±ï¿½ï¿½ï¿½ï¿½ï¿½
 
   /* USER CODE END 2 */
 
